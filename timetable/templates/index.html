@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Timetable Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div>
+                    <h1>ChronosFlow</h1>
+                    <p>Professional Timetable Designer & Exporter</p>
+                </div>
+            </div>
+            <div class="actions-area">
+                <button type="button" class="btn btn-secondary" id="reset-btn">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> Reset Grid
+                </button>
+                <div class="dropdown-wrapper">
+                    <button type="button" class="btn btn-primary" id="generate-btn">
+                        <i class="fa-solid fa-file-export"></i> Generate Timetable
+                        <i class="fa-solid fa-chevron-down ml-2"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#" id="export-pdf"><i class="fa-solid fa-file-pdf text-red-500"></i> Download as PDF</a>
+                        <a href="#" id="export-docx"><i class="fa-solid fa-file-word text-blue-500"></i> Download as Word (DOCX)</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Sidebar / Settings -->
+            <aside class="settings-sidebar">
+                <div class="card faculty-card">
+                    <h2><i class="fa-solid fa-id-card"></i> Faculty Details</h2>
+                    <div class="form-group">
+                        <label for="faculty-name">Faculty Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="faculty-name" placeholder="e.g. M E CHANDRA SEKAR" value="M E CHANDRA SEKAR">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card subjects-card">
+                    <h2><i class="fa-solid fa-palette"></i> Subject Palette</h2>
+                    <p class="section-desc">Subjects entered in the timetable will appear here. Customize colors below to style the output.</p>
+                    <div id="subject-list" class="subject-color-list">
+                        <!-- Dynamically filled -->
+                        <div class="no-subjects">
+                            <i class="fa-solid fa-info-circle"></i> Type subjects in the grid to customize colors.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card instructions-card">
+                    <h2><i class="fa-solid fa-circle-question"></i> How to Merge Labs</h2>
+                    <ol class="instructions-list">
+                        <li>Write the lab subject name in the starting hour (e.g. P1).</li>
+                        <li>Check the <strong>Lab</strong> checkbox at the bottom of the column.</li>
+                        <li>Check consecutive columns (e.g. P1 and P2). They will automatically merge!</li>
+                        <li>The system automatically formats merged cells with directional span arrows (<i class="fa-solid fa-arrows-left-right"></i>).</li>
+                    </ol>
+                </div>
+            </aside>
+
+            <!-- Timetable Grid Area -->
+            <section class="grid-section">
+                <div class="card grid-card">
+                    <div class="grid-card-header">
+                        <h2><i class="fa-solid fa-table"></i> Interactive Grid Editor</h2>
+                        <span class="badge badge-info">1st Year Schedule</span>
+                    </div>
+                    <div class="table-container">
+                        <table id="timetable-table">
+                            <thead>
+                                <tr class="periods-row">
+                                    <th class="dh-header">D/H</th>
+                                    <th>1</th>
+                                    <th>2</th>
+                                    <th>3</th>
+                                    <th>4</th>
+                                    <th>5</th>
+                                    <th>6</th>
+                                    <th>7</th>
+                                </tr>
+                                <tr class="times-row-1">
+                                    <th rowspan="2" class="year-header">
+                                        <div class="vertical-header">1st Year</div>
+                                    </th>
+                                    <th>9:15-10:05</th>
+                                    <th>10:05-10:55</th>
+                                    <th>11:05-11:55</th>
+                                    <th>11:55-12:45</th>
+                                    <th>1:25-2:15</th>
+                                    <th>2:15-3:05</th>
+                                    <th>3:05-3:50</th>
+                                </tr>
+                                <tr class="times-row-2">
+                                    <th>9:15-10:10</th>
+                                    <th>10:10-11:05</th>
+                                    <th>11:05-12:00</th>
+                                    <th>12:40-1:40</th>
+                                    <th>1:40-2:40</th>
+                                    <th>2:50-3:50</th>
+                                    <th>----</th>
+                                </tr>
+                            </thead>
+                            <tbody id="timetable-tbody">
+                                <!-- Generated Dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 ChronosFlow. Designed for academic management.</p>
+        </footer>
+    </div>
+
+    <!-- Main Application Scripts -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
